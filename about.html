@@ -69,18 +69,19 @@ header-img: "img/post-bg-default.jpg"
 
     // handle render
     function _render(){
+        if(!$zh) return;
         var _hash = window.location.hash;
         // en
-        if(_hash == "#en"){
-            $select.selectedIndex = 1;
+        if(_hash == "#en" && $en){
+            if($select) $select.selectedIndex = 1;
             $en.style.display = "block";
             $zh.style.display = "none";
         // zh by default
         }else{
             // not trigger onChange, otherwise cause a loop call.
-            $select.selectedIndex = 0;
+            if($select) $select.selectedIndex = 0;
             $zh.style.display = "block";
-            $en.style.display = "none";
+            if($en) $en.style.display = "none";
         }
     }
 
@@ -101,8 +102,8 @@ header-img: "img/post-bg-default.jpg"
 <!-- Gitalk 评论 start  -->
 {% if site.gitalk.enable %}
 <!-- Gitalk link  -->
-<link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-<script src="https://unpkg.com/gitalk@latest/dist/gitalk.min.js"></script>
+<link rel="stylesheet" href="{{ '/css/gitalk.css' | relative_url }}">
+<script src="{{ '/js/gitalk.min.js' | relative_url }}"></script>
 
 <div id="gitalk-container"></div>
     <script type="text/javascript">

@@ -1,13 +1,15 @@
 # Site settings
 title: Carlo Blog
 SEOTitle: Carlo的博客 | Carlo Blog
+lang: zh-CN
+timezone: Asia/Shanghai
 header-img: img/post-bg-default.jpg
 email: jiangbingjie1218@gmail.com
 description: "这是一位小人物的无聊见闻记录."
 keyword: "Carlo, Carlo Blog, Carlo的博客, jiangbingjie, 蒋炳杰, iOS, Apple, iPhone, php, go, golang, mysql, java, nginx, apache"
 url: "https://a67793581.github.io"          # your host, for absolute URL
 baseurl: ""      # for example, '/blog' if your blog hosted on 'host/blog'
-github_repo: "https://github.com/qiubaiying/qiubaiying.github.io.git" # you code repository
+github_repo: "https://github.com/qiubaiying/qiubaiying.github.io.git" # template repository
 
 # Sidebar settings
 sidebar: true                           # whether or not using Sidebar.
@@ -29,29 +31,42 @@ github_username:    a67793581
 
 
 # Build settings
-# from 2016, 'pygments' is unsupported on GitHub Pages. Use 'rouge' for highlighting instead.
+# Jekyll 4 (see Gemfile / Gemfile.lock)
 permalink: pretty
 paginate: 10
-exclude: ["less","node_modules","Gruntfile.js","package.json","README.md"]
-anchorjs: true                          # if you want to customize anchor. check out line:181 of `post.html`
+anchorjs: true                          # if you want to customize anchor. check out `_layouts/post.html`
+
+exclude:
+  - less
+  - node_modules
+  - vendor
+  - scripts
+  - package.json
+  - package-lock.json
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - commit.md
+  - LICENSE
+  - .github
 
 
 
-# Gems
-# from PR#40, to support local preview for Jekyll 3.0
-gems: [jekyll-paginate]
-
+# Plugins (Jekyll 4; works on Jekyll 3.6+ too, including Gitee Pages)
+plugins:
+  - jekyll-paginate
 
 
 
 # Markdown settings
 # replace redcarpet to kramdown,
 # although redcarpet can auto highlight code, the lack of header-id make the catalog impossible, so I switch to kramdown
-# document: http://jekyllrb.com/docs/configuration/#kramdown
+# document: https://jekyllrb.com/docs/configuration/markdown/
 markdown: kramdown
 highlighter: rouge
 kramdown:
   input: GFM                            # use Github Flavored Markdown !important
+  syntax_highlighter: rouge
 
 
 
@@ -77,7 +92,11 @@ gitalk:
 ba_track_id: d571fb568b446319573bb9f53d91393a
 
 # Google Analytics
-ga_track_id: 'UA-151196772-1'            # Format: UA-xxxxxx-xx
+# Universal Analytics (UA-*) stopped processing data in 2023 and is no longer
+# loaded by the templates. To keep using Google Analytics, create a GA4 property
+# and put its "G-" measurement ID here (or in ga4_track_id below).
+ga_track_id: 'UA-151196772-1'            # Format: UA-xxxxxx-xx (legacy) or G-XXXXXXXXXX (GA4)
+# ga4_track_id: 'G-XXXXXXXXXX'           # GA4 measurement ID (takes precedence when set)
 ga_domain: auto               # 默认的是 auto, 这里我是自定义了的域名，你如果没有自己的域名，需要改成 auto
 
 

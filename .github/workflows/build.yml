@@ -1,0 +1,67 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install frontend tooling
+        run: npm ci
+
+      - name: Rebuild assets and verify committed files are up to date
+        run: |
+          npm run build:assets
+          git diff --exit-code -- css/hux-blog.css css/hux-blog.min.css js/hux-blog.min.js
+
+      - name: Build site with Jekyll
+        run: bundle exec jekyll build --trace
+
+      - name: Check internal links
+        run: npm run check:links
+
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 7
+
+# Deployment notes
+# ----------------
+# This repository is published with Gitee Pages, which builds from the `master`
+# branch on Gitee after `git push origin master` — no CI deploy job is needed.
+#
+# To also publish to GitHub Pages, enable "GitHub Actions" as the Pages source in
+# the repository settings and add a deploy job (either in a second workflow that
+# triggers on `workflow_run` for this workflow, or by adding a `pages` job here
+# with `environment: github-pages` and the permissions `pages: write` and
+# `id-token: write`):
+#
+#   - uses: actions/configure-pages@v5
+#   - uses: actions/upload-pages-artifact@v3
+#     with:
+#       path: _site
+#   - uses: actions/deploy-pages@v4

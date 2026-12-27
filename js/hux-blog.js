@@ -41,6 +41,14 @@ $(document).ready(function() {
     $('iframe[src*="vimeo.com"]').addClass('embed-responsive-item');
 });
 
+// lazy-load images inside article content
+$(document).ready(function() {
+    $('.post-container img').each(function() {
+        if (!this.hasAttribute('loading')) this.setAttribute('loading', 'lazy');
+        if (!this.hasAttribute('decoding')) this.setAttribute('decoding', 'async');
+    });
+});
+
 // Navigation Scripts to Show Header on Scroll-Up
 jQuery(document).ready(function($) {
     var MQL = 1170;
